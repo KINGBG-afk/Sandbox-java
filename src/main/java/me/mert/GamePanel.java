@@ -2,11 +2,17 @@ package me.mert;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
+
 import javax.swing.*;
+
+import me.mert.enums.ParticleType;
+import me.mert.particle.Fire;
+import me.mert.particle.Particle;
+import me.mert.particle.Sand;
+import me.mert.particle.Steel;
+import me.mert.particle.Water;
 
 public class GamePanel extends JPanel
         implements ActionListener, KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
@@ -19,12 +25,10 @@ public class GamePanel extends JPanel
     static final int ARRAY_PIXEL_WIDTH = COLS * CELL_SIZE;
     static final int ARRAY_PIXEL_HEIGHT = ROWS * CELL_SIZE;
 
-    Font font;
-
     Particle[][] particleArray = new Particle[ROWS][COLS];
     ArrayList<Particle> activeParticles = new ArrayList<>();
 
-    int selectedOption;
+    ParticleType selectedOption;
     int[] pointerPos;
 
     boolean running;
@@ -39,8 +43,6 @@ public class GamePanel extends JPanel
         this.setFocusable(true);
         this.setLayout(null);
 
-        // lazy init (it gets called after the constructor)
-        font = loadFont("assets\\PressStart2P.ttf", 20);
         SwingUtilities.invokeLater(() -> {
             // event listeners
             this.addKeyListener(this);
@@ -49,34 +51,25 @@ public class GamePanel extends JPanel
             this.addMouseWheelListener(this);
 
             // buttons
-            placeButton(0, "SAND", 0, new Color(255, 208, 144), Color.BLACK);
-            placeButton(1, "WATER", 1, new Color(0, 101, 196), Color.BLACK);
-            placeButton(2, "STEEL", 2, Color.GRAY, Color.BLACK);
-            placeButton(3, "FIRE", 3, Color.RED, Color.BLACK);
+            placeButton(0, "SAND", ParticleType.SAND, new Color(255, 208, 144), Color.BLACK);
+            placeButton(1, "WATER", ParticleType.WATER, new Color(0, 101, 196), Color.BLACK);
+            placeButton(2, "STEEL", ParticleType.STEEL, Color.GRAY, Color.BLACK);
+            placeButton(3, "FIRE", ParticleType.FIRE, Color.RED, Color.BLACK);
         });
 
+        // defaults
         pointerPos = new int[] { 0, 0 };
         brushSize = 5;
-        selectedOption = 0;
+        selectedOption = ParticleType.SAND;
 
         running = true;
         timer = new Timer(9, this);
         timer.start();
     }
 
-    public static Font loadFont(String path, float size) {
-        try {
-            Font font = Font.createFont(Font.TRUETYPE_FONT, new File(path));
-            return font.deriveFont(size);
-        } catch (IOException | FontFormatException e) {
-            System.err.println("Could not load font");
-            return null;
-        }
-    }
-
-    public final void placeButton(int place, String text, int option, Color backgroundColor, Color ForegroundColor) {
+    public final void placeButton(int place, String text, ParticleType option, Color backgroundColor,
+            Color ForegroundColor) {
         JButton button = new JButton();
-        button.setFont(font);
         button.setText(text);
         button.setBackground(backgroundColor);
         button.setForeground(ForegroundColor);
@@ -100,12 +93,12 @@ public class GamePanel extends JPanel
         return new int[] { -1, -1 };
     }
 
-    public void placeSelectedParticle(int option, int row, int col) {
+    public void placeSelectedParticle(ParticleType option, int row, int col) {
         switch (option) {
-            case 0: particleArray[row][col] = new Sand(row, col);
-            case 1: particleArray[row][col] = new Water(row, col);
-            case 2: particleArray[row][col] = new Steel(row, col);
-            case 3: particleArray[row][col] = new Fire(row, col);
+            case SAND -> particleArray[row][col] = new Sand(row, col);
+            case WATER -> particleArray[row][col] = new Water(row, col);
+            case STEEL -> particleArray[row][col] = new Steel(row, col);
+            case FIRE -> particleArray[row][col] = new Fire(row, col);
         }
     }
 
@@ -154,7 +147,7 @@ public class GamePanel extends JPanel
 
         for (Particle particle : activeParticles) {
             g.setColor(particle.getColor());
-            g.fillRect(particle.j * CELL_SIZE, particle.i * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+            g.fillRect(particle.getJ() * CELL_SIZE, particle.getI() * CELL_SIZE, CELL_SIZE, CELL_SIZE);
         }
 
         // pointer

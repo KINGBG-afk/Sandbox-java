@@ -1,10 +1,10 @@
-package me.mert;
+package me.mert.particle;
 
 import java.awt.Color;
 
 public class Sand extends Particle {
 
-    Sand(int i, int j) {
+    public Sand(int i, int j) {
         super(i, j, 6, new Color(255, 208, 144));
     }
 
@@ -29,7 +29,7 @@ public class Sand extends Particle {
             return true;
         }
 
-        return false;
+        return weightUpdate(particleArray);
     }
 
 }

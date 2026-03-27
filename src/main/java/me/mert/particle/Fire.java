@@ -1,4 +1,4 @@
-package me.mert;
+package me.mert.particle;
 
 import java.awt.Color;
 import java.util.Random;
@@ -7,7 +7,7 @@ public class Fire extends Particle {
     private int life;
     private static final Random frandom = new Random();
 
-    Fire(int i, int j) {
+    public Fire(int i, int j) {
         // cannot referance random so we make another random
         super(i, j, -1, new Color(255, 100 + frandom.nextInt(100), 0));
 
@@ -22,12 +22,6 @@ public class Fire extends Particle {
             this.i = -1; // destroying itself
             return true;
         }
-        /*
-         * if (this.i > 0 && particleArray[this.i -1][this.j] == null) {
-         * this.i--;
-         * return true;
-         * }
-         */
 
         int dir = frandom.nextBoolean() ? 1 : -1;
 
@@ -38,7 +32,7 @@ public class Fire extends Particle {
             return true;
         }
 
-        return false;
+        return weightUpdate(particleArray);
     }
 
 }

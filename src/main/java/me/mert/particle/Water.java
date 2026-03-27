@@ -1,4 +1,4 @@
-package me.mert;
+package me.mert.particle;
 
 import java.awt.Color;
 
@@ -45,7 +45,7 @@ public class Water extends Particle {
         }
 
         direction = -direction;
-        return false;
+        return weightUpdate(particleArray);
     }
 
 }

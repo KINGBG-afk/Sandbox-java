@@ -1,4 +1,4 @@
-package me.mert;
+package me.mert.particle;
 
 import java.awt.Color;
 import java.util.Random;
@@ -9,7 +9,7 @@ public abstract class Particle {
     protected Color color;
     protected Random random;
 
-    Particle(int i, int j, int weight, Color color) {
+    public Particle(int i, int j, int weight, Color color) {
         this.i = i;
         this.j = j;
         this.weight = weight;
@@ -31,8 +31,20 @@ public abstract class Particle {
 
     // maybe implament it when normal update gives false
     public boolean weightUpdate(Particle[][] particleArray) {
-        if (particleArray[this.i + 1][this.j].weight < this.weight) {
+        if (this.i + 1 < particleArray.length && particleArray[this.i + 1][this.j] != null
+                && particleArray[this.i + 1][this.j].weight < this.weight) {
             // swap places
+            Particle tmp = particleArray[this.i + 1][this.j];
+            particleArray[this.i + 1][this.j] = this;
+            particleArray[this.i][this.j] = tmp;
+
+            int tmpI = tmp.i;
+            tmp.i = this.i;
+            this.i = tmpI;
+
+            int tmpJ = tmp.j;
+            tmp.j = this.j;
+            this.j = tmpJ;
         }
         return false;
     }
