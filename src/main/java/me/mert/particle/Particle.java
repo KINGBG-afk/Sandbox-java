@@ -29,24 +29,27 @@ public abstract class Particle {
         return this.color;
     }
 
-    // maybe implament it when normal update gives false
+    // for some reason now if you return true the particles disapear
     public boolean weightUpdate(Particle[][] particleArray) {
         if (this.i + 1 < particleArray.length && particleArray[this.i + 1][this.j] != null
                 && particleArray[this.i + 1][this.j].weight < this.weight) {
-            // swap places
-            Particle tmp = particleArray[this.i + 1][this.j];
-            particleArray[this.i + 1][this.j] = this;
-            particleArray[this.i][this.j] = tmp;
-
-            int tmpI = tmp.i;
-            tmp.i = this.i;
-            this.i = tmpI;
-
-            int tmpJ = tmp.j;
-            tmp.j = this.j;
-            this.j = tmpJ;
+            swap(particleArray, this.i+1, j);
         }
         return false;
+    }
+
+    private void swap(Particle[][] arr, int newI, int newJ) {
+        Particle tmp = arr[newI][newJ];
+        arr[newI][newJ] = this;
+        arr[this.i][this.j] = tmp;
+
+        int tmpI = tmp.i;
+        tmp.i = this.i;
+        this.i = tmpI;
+
+        int tmpJ = tmp.j;
+        tmp.j = this.j;
+        this.j = tmpJ;
     }
 
     public abstract boolean update(Particle[][] particleArray);

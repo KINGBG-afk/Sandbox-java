@@ -11,15 +11,15 @@ import me.mert.enums.ParticleType;
 import me.mert.particle.Fire;
 import me.mert.particle.Particle;
 import me.mert.particle.Sand;
+import me.mert.particle.Smoke;
 import me.mert.particle.Steel;
 import me.mert.particle.Water;
 
 public class GamePanel extends JPanel
         implements ActionListener, KeyListener, MouseListener, MouseMotionListener, MouseWheelListener {
-    static final Dimension screennDimension = Toolkit.getDefaultToolkit().getScreenSize();
 
-    static final int ROWS = 190;
-    static final int COLS = 340;
+    static final int ROWS = 250;
+    static final int COLS = 430;
     static final int CELL_SIZE = 4;
 
     static final int ARRAY_PIXEL_WIDTH = COLS * CELL_SIZE;
@@ -38,7 +38,6 @@ public class GamePanel extends JPanel
     int brushSize;
 
     public GamePanel() {
-        this.setPreferredSize(screennDimension);
         this.setBackground(Color.BLACK);
         this.setFocusable(true);
         this.setLayout(null);
@@ -54,7 +53,8 @@ public class GamePanel extends JPanel
             placeButton(0, "SAND", ParticleType.SAND, new Color(255, 208, 144), Color.BLACK);
             placeButton(1, "WATER", ParticleType.WATER, new Color(0, 101, 196), Color.BLACK);
             placeButton(2, "STEEL", ParticleType.STEEL, Color.GRAY, Color.BLACK);
-            placeButton(3, "FIRE", ParticleType.FIRE, Color.RED, Color.BLACK);
+            placeButton(3, "SMOKE", ParticleType.SMOKE, Color.GRAY, Color.BLACK);
+            placeButton(4, "FIRE", ParticleType.FIRE, Color.RED, Color.BLACK);
         });
 
         // defaults
@@ -99,6 +99,7 @@ public class GamePanel extends JPanel
             case WATER -> particleArray[row][col] = new Water(row, col);
             case STEEL -> particleArray[row][col] = new Steel(row, col);
             case FIRE -> particleArray[row][col] = new Fire(row, col);
+            case SMOKE -> particleArray[row][col] = new Smoke(row, col);
         }
     }
 

@@ -1,5 +1,8 @@
 package me.mert;
 
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+
 import java.awt.HeadlessException;
 import javax.swing.JFrame;
 
@@ -12,6 +15,12 @@ public class GameFrame extends JFrame {
         this.setUndecorated(true);
         this.pack();
         this.setLocationRelativeTo(null);
+
+        GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment()
+                .getDefaultScreenDevice();
+        gd.setFullScreenWindow(this);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
+
         this.setVisible(true);
     }
 }
